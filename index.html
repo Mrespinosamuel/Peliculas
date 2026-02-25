@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineFlix — Tu Catálogo de Cine</title>
+
+    <!-- Inter Font — Premium typeface -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;550;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Bootstrap CSS (structural only — visuals fully overridden) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Animate.css (used by SweetAlert2 detail modal) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <!-- Lumière Design System -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- MENU -->
+    <nav class="navbar">
+        <div class="container-fluid">
+            <span class="navbar-brand">
+                <i class="bi bi-film"></i>
+                Cineflix
+            </span>
+            <div class="nav-buttons">
+                <!-- Botón de cambio de tema -->
+                <button class="theme-toggle" id="themeToggle" title="Cambiar tema">
+                    <i class="bi bi-sun-fill" id="themeIcon"></i>
+                </button>
+
+                <!-- Span para el nombre de usuario, se llena dinámicamente -->
+                <span class="userLogged"></span>
+
+                <button class="btn btn-outline" id="btn-entrar">
+                    <i class="bi bi-box-arrow-in-right"></i> Entrar
+                </button>
+
+                <button class="btn btn-outline" id="btn-agregar-pelicula" style="display: none;" data-bs-toggle="modal"
+                    data-bs-target="#addMovieModal">
+                    <i class="bi bi-plus-circle"></i> Agregar Pelicula
+                </button>
+
+                <button class="btn btn-danger" id="btn-salir" style="display: none">
+                    <i class="bi bi-box-arrow-right"></i> Salir
+                </button>
+
+            </div>
+        </div>
+    </nav>
+
+    <!--  SECCION DE LOGIN Y REGISTRO -->
+
+    <div class="login-container" id="loginSection">
+        <div class="login-card">
+            <!-- Left Side — Form -->
+            <div class="login-form-side">
+                <h2 class="form-title"><i class="bi bi-film"></i> CineFlix</h2>
+
+                <!-- Login y registro tabs -->
+                <div class="tabs">
+                    <button class="tab-btn active" data-target="login" id="btnLogin">
+                        <i class="bi bi-box-arrow-in-right"></i> Login
+                    </button>
+                    <button class="tab-btn" data-target="registro">
+                        <i class="bi bi-person-plus"></i> Registro
+                    </button>
+                </div>
+
+                <!-- Contenido de login y registro -->
+                <div class="tab-content">
+                    <div class="tab-pane active" id="login">
+                        <form id="loginForm">
+                            <div class="form-group">
+                                <div class="input-wrapper">
+                                    <span class="input-icon"><i class="bi bi-envelope-fill"></i></span>
+                                    <div class="floating-label-group">
+                                        <input type="text" class="form-input" id="userEmail" placeholder=" " required />
+                                        <label for="userEmail" class="floating-label">Usuario</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-wrapper">
+                                    <span class="input-icon"><i class="bi bi-lock-fill"></i></span>
+                                    <div class="floating-label-group">
+                                        <input type="password" class="form-input" id="userPassword" placeholder=" "
+                                            required />
+                                        <label for="userPassword" class="floating-label">Contraseña</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary full-width">
+                                <i class="bi bi-box-arrow-in-right"></i> Entrar
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="tab-pane" id="registro">
+                        <form id="registroForm">
+                            <div class="form-group">
+                                <div class="input-wrapper">
+                                    <span class="input-icon"><i class="bi bi-person-fill"></i></span>
+                                    <div class="floating-label-group">
+                                        <input type="text" class="form-input" id="fullNombre" placeholder=" " required />
+                                        <label for="fullNombre" class="floating-label">Nombre completo</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="input-wrapper">
+                                    <span class="input-icon"><i class="bi bi-at"></i></span>
+                                    <div class="floating-label-group">
+                                        <input type="text" class="form-input" id="regUsuario" placeholder=" " required />
+                                        <label for="regUsuario" class="floating-label">Nombre de usuario</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="input-wrapper">
+                                    <span class="input-icon"><i class="bi bi-envelope-fill"></i></span>
+                                    <div class="floating-label-group">
+                                        <input type="email" class="form-input" id="regEmail" placeholder=" " required />
+                                        <label for="regEmail" class="floating-label">Correo Electrónico</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="input-wrapper">
+                                    <span class="input-icon"><i class="bi bi-lock-fill"></i></span>
+                                    <div class="floating-label-group">
+                                        <input type="password" class="form-input" id="regPassword" placeholder=" "
+                                            required />
+                                        <label for="regPassword" class="floating-label">Contraseña</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="input-wrapper">
+                                    <span class="input-icon"><i class="bi bi-shield-lock-fill"></i></span>
+                                    <div class="floating-label-group">
+                                        <input type="password" class="form-input" id="regPasswordConfirm" placeholder=" "
+                                            required />
+                                        <label for="regPasswordConfirm" class="floating-label">Confirmar Contraseña</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-success full-width">
+                                <i class="bi bi-person-plus-fill"></i> Registrarse
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side — Decorative Panel -->
+            <div class="login-visual-side">
+                <div class="visual-circle visual-circle-1"></div>
+                <div class="visual-circle visual-circle-2"></div>
+                <div class="visual-circle visual-circle-3"></div>
+                <div class="visual-content">
+                    <i class="bi bi-camera-reels visual-icon"></i>
+                    <h3 class="visual-title">Bienvenido a CineFlix</h3>
+                    <p class="visual-subtitle">Tu catálogo cinematográfico personal. Organiza, descubre y disfruta del mejor cine.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SESION DASHBOARD  -->
+    <div class="dashboard" id="mostrarDashboard" style="display: none;">
+
+        <!-- GRID DE PELICULAS -->
+
+        <div class="movies-section">
+            <div class="section-header">
+                <h2 class="section-title"><i class="bi bi-film"></i> Catálogo de Películas</h2>
+                <p class="section-subtitle">Explora nuestra colección cinematográfica</p>
+            </div>
+
+            <!-- Filtros de búsqueda -->
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label for="filterNombre" class="filter-label">
+                        <i class="bi bi-search"></i> Buscar por nombre
+                    </label>
+                    <input type="text" id="filterNombre" class="filter-input" placeholder="Escribe el nombre de la película...">
+                </div>
+                <div class="filter-group">
+                    <label for="filterGenero" class="filter-label">
+                        <i class="bi bi-tag-fill"></i> Filtrar por género
+                    </label>
+                    <select id="filterGenero" class="filter-select">
+                        <option value="">Todos los géneros</option>
+                    </select>
+                </div>
+                <button id="btnLimpiarFiltros" class="btn-clear-filters">
+                    <i class="bi bi-x-circle"></i> Limpiar
+                </button>
+            </div>
+
+            <!-- Carrusel de películas vistas recientemente -->
+            <div id="recentlyViewedSection" class="recently-viewed-section" style="display: none;">
+                <div class="recently-viewed-header">
+                    <h3 class="recently-viewed-title">
+                        <i class="bi bi-clock-history"></i> Vistas Recientemente
+                    </h3>
+                </div>
+                <div class="carousel-container">
+                    <button class="carousel-btn carousel-btn-prev" id="carouselPrev">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <div class="carousel-wrapper">
+                        <div class="carousel-track" id="recentlyViewedCarousel">
+                            <!-- Las películas vistas recientemente se cargan aquí -->
+                        </div>
+                    </div>
+                    <button class="carousel-btn carousel-btn-next" id="carouselNext">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="gridPeliculas" class="movies-grid">
+                <!-- Aqui van las peliculas -->
+            </div>
+
+            <div id="sinResultados" class="no-results" style="display: none;">
+                <i class="bi bi-search"></i>
+                <p>No se encontraron resultados</p>
+                <span>Intenta con otro nombre o género</span>
+            </div>
+
+        </div>
+
+
+    </div>
+
+    <!-- Modal para Agregar Película -->
+
+    <div class="modal fade" id="addMovieModal" tabindex="-1" aria-labelledby="addMovieModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title" id="addMovieModalLabel"><i class="bi bi-film"></i> Agregar Nueva Película
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formAgregarPelicula">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="movieTitle" class="form-label">Título</label>
+                                <input type="text" class="form-control bg-secondary text-white border-secondary"
+                                    id="movieTitle" placeholder="Ej: Inception" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="movieGenre" class="form-label">Género</label>
+                                <select class="form-select bg-secondary text-white border-secondary" id="movieGenre"
+                                    required>
+                                    <option value="" selected disabled>Seleccionar...</option>
+                                    <option value="Acción">Acción</option>
+                                    <option value="Aventura">Aventura</option>
+                                    <option value="Animación">Animación</option>
+                                    <option value="Ciencia Ficción">Ciencia Ficción</option>
+                                    <option value="Comedia">Comedia</option>
+                                    <option value="Crimen">Crimen</option>
+                                    <option value="Drama">Drama</option>
+                                    <option value="Historia">Historia</option>
+                                    <option value="Música">Música</option>
+                                    <option value="Romance">Romance</option>
+                                    <option value="Terror">Terror</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="movieDirector" class="form-label">Director</label>
+                                <input type="text" class="form-control bg-secondary text-white border-secondary"
+                                    id="movieDirector" placeholder="Ej: Christopher Nolan" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="movieYear" class="form-label">Año</label>
+                                <input type="number" class="form-control bg-secondary text-white border-secondary"
+                                    id="movieYear" min="1900" max="2030" placeholder="Ej: 2010" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="movieRating" class="form-label">Calificación (0-10)</label>
+                                <input type="number" class="form-control bg-secondary text-white border-secondary"
+                                    id="movieRating" min="0" max="10" step="0.1" placeholder="Ej: 8.5" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="movieImage" class="form-label">URL de la Imagen</label>
+                                <input type="url" class="form-control bg-secondary text-white border-secondary"
+                                    id="movieImage" placeholder="https://ejemplo.com/poster.jpg" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="movieDescription" class="form-label">Descripción</label>
+                                <textarea class="form-control bg-secondary text-white border-secondary"
+                                    id="movieDescription" rows="3" placeholder="Sinopsis de la película..."
+                                    required></textarea>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-secondary" id="btn-save-movie">Guardar Película</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+    <!-- JS del proyecto -->
+    <script src="app.js"></script>
+    <script src="logica_Interna.js"></script>
+</body>
+
+</html>
